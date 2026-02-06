@@ -1,0 +1,72 @@
+{
+  "name": "@vinhnguyen/coda-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Coda - read, create, update, delete docs, pages, tables, rows, columns, and formulas. Turn Coda into a powerful knowledge base.",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "coda-mcp": "./index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/glorynguyen/coda-mcp.git"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "semantic-release": "semantic-release"
+  },
+  "keywords": [
+    "mcp",
+    "coda",
+    "model-context-protocol",
+    "knowledge-base",
+    "claude",
+    "ai",
+    "llm"
+  ],
+  "author": "Vinh Nguyen",
+  "license": "MIT",
+  "homepage": "https://github.com/glorynguyen/coda-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/glorynguyen/coda-mcp/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/github": "^12.0.3",
+    "semantic-release": "^25.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "index.js",
+    "README.md"
+  ],
+  "release": {
+    "branches": [
+      "main"
+    ],
+    "plugins": [
+      "@semantic-release/commit-analyzer",
+      "@semantic-release/release-notes-generator",
+      "@semantic-release/changelog",
+      "@semantic-release/npm",
+      [
+        "@semantic-release/git",
+        {
+          "assets": [
+            "package.json",
+            "package-lock.json",
+            "CHANGELOG.md"
+          ],
+          "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
+        }
+      ],
+      "@semantic-release/github"
+    ]
+  }
+}
